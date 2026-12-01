@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | Study Sessions</title>
+  <!-- Bootstrap source: https://getbootstrap.com/docs/5.3/getting-started/download/ -->
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="/">Study Sessions</a>
+      <div class="nav-links">
+        <a href="/sessions">Directory</a>
+        <% if (editor) { %>
+          <form action="/logout" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <button class="btn btn-outline-light btn-sm" type="submit">Sign out</button>
+          </form>
+        <% } else { %>
+          <a href="/login">Editor sign-in</a>
+        <% } %>
+      </div>
+    </nav>
+  </header>
+  <main class="container page">

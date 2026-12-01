@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<section class="panel form-panel">
+  <h1><%= title %></h1>
+  <% if (error) { %><p class="alert alert-danger" role="alert"><%= error %></p><% } %>
+  <form method="post" action="<%= editing ? '/sessions/' + values._id + '/edit' : '/sessions' %>">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label class="form-label" for="topic">Topic</label>
+    <input class="form-control mb-3" id="topic" name="title" maxlength="100" value="<%= values.title %>" required>
+    <label class="form-label" for="course">Course</label>
+    <input class="form-control mb-3" id="course" name="course" maxlength="40" value="<%= values.course %>" required>
+    <div class="row g-3 mb-3">
+      <div class="col-sm"><label class="form-label" for="date">Study date</label><input class="form-control" id="date" name="date" type="date" value="<%= values.date %>" required></div>
+      <div class="col-sm"><label class="form-label" for="minutes">Minutes</label><input class="form-control" id="minutes" name="minutes" type="number" min="5" max="600" value="<%= values.minutes %>" required></div>
+    </div>
+    <label class="form-label" for="status">Status</label>
+    <select class="form-select mb-4" id="status" name="status" required>
+      <% for (const status of statuses) { %><option <%= values.status === status ? 'selected' : '' %>><%= status %></option><% } %>
+    </select>
+    <button class="btn btn-primary" type="submit"><%= editing ? 'Save changes' : 'Add session' %></button>
+    <a class="btn btn-outline-secondary" href="/sessions">Cancel</a>
+  </form>
+</section>
+<%- include('partials/footer') %>

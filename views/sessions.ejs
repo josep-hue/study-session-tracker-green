@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+<div class="page-heading">
+  <h1>Session directory</h1>
+  <% if (editor) { %><a class="btn btn-primary" href="/sessions/new">Add a session</a><% } %>
+</div>
+<% if (notice) { %><p class="alert alert-success" role="status"><%= notice %></p><% } %>
+<% if (!entries.length) { %>
+  <p class="panel">There are no study sessions yet.</p>
+<% } else { %>
+  <div class="table-responsive table-panel">
+    <table class="table align-middle mb-0">
+      <thead><tr><th scope="col">Topic</th><th scope="col">Course</th><th scope="col">Date</th><th scope="col">Minutes</th><th scope="col">Status</th><% if (editor) { %><th scope="col">Actions</th><% } %></tr></thead>
+      <tbody>
+      <!-- Adapted from the course Book List EJS loop. -->
+      <% for (let count = 0; count < entries.length; count++) { const entry = entries[count]; %>
+        <tr>
+          <th scope="row"><a href="/sessions/<%= entry._id %>"><%= entry.title %></a></th>
+          <td><%= entry.course %></td>
+          <td><time datetime="<%= entry.date %>"><%= entry.date %></time></td>
+          <td><%= entry.minutes %></td>
+          <td><span class="status <%= entry.status === 'Completed' ? 'completed' : 'planned' %>"><%= entry.status %></span></td>
+          <% if (editor) { %>
+            <td><div class="row-actions"><a href="/sessions/<%= entry._id %>/edit">Edit<span class="visually-hidden"> <%= entry.title %></span></a><a class="text-danger" href="/sessions/<%= entry._id %>/delete">Delete<span class="visually-hidden"> <%= entry.title %></span></a></div></td>
+          <% } %>
+        </tr>
+      <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+<%- include('partials/footer') %>

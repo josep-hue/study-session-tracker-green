@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<article class="panel form-panel">
+  <a href="/sessions">Back to directory</a>
+  <h1 class="mt-3"><%= entry.title %></h1>
+  <dl class="details">
+    <div><dt>Course</dt><dd><%= entry.course %></dd></div>
+    <div><dt>Date</dt><dd><time datetime="<%= entry.date %>"><%= entry.date %></time></dd></div>
+    <div><dt>Duration</dt><dd><%= entry.minutes %> minutes</dd></div>
+    <div><dt>Status</dt><dd><%= entry.status %></dd></div>
+  </dl>
+  <% if (editor) { %>
+    <a class="btn btn-primary" href="/sessions/<%= entry._id %>/edit">Edit session</a>
+    <a class="btn btn-outline-danger" href="/sessions/<%= entry._id %>/delete">Delete session</a>
+  <% } %>
+</article>
+<%- include('partials/footer') %>

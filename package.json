@@ -1,0 +1,24 @@
+{
+  "name": "study-session-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node scripts/seed.js",
+    "admin:hash": "node scripts/hash.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "ejs": "^3.1.10",
+    "mongoose": "^9.0.0",
+    "dotenv": "^17.2.3",
+    "helmet": "^8.1.0",
+    "express-rate-limit": "^8.2.1",
+    "express-session": "^1.18.2",
+    "connect-mongo": "^6.0.0",
+    "bootstrap": "^5.3.8"
+  }
+}
