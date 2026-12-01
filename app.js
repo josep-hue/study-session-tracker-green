@@ -73,7 +73,7 @@ async function start() {
 
 if (require.main === module) {
   start().catch(async (error) => {
-    console.error('Startup failed:', error.name === 'Error' ? 'Check .env and database access.' : error.name);
+    console.error('Startup failed:', error.name === 'ConfigurationError' ? error.message : error.name);
     await mongoose.disconnect();
     process.exitCode = 1;
   });

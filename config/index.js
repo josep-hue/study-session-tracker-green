@@ -7,13 +7,17 @@ function loadConfig() {
   const port = Number(process.env.PORT || 3000);
   const proxyHops = Number(process.env.TRUST_PROXY_HOPS || 0);
 
-  if (!/^mongodb(?:\+srv)?:\/\//.test(MONGODB_URI || '') ||
-      Buffer.byteLength(SESSION_SECRET || '') < 32 ||
-      !ADMIN_USERNAME?.trim() ||
-      !/^[a-f0-9]{32}:[a-f0-9]{128}$/.test(ADMIN_PASSWORD_HASH || '') ||
-      !Number.isInteger(port) || port < 1 || port > 65535 ||
-      !Number.isInteger(proxyHops) || proxyHops < 0) {
-    throw new Error('Check the required settings in .env.example.');
+  const invalid = [];
+  if (!/^mongodb(?:\+srv)?:\/\//.test(MONGODB_URI || '')) invalid.push('MONGODB_URI');
+  if (Buffer.byteLength(SESSION_SECRET || '') < 32) invalid.push('SESSION_SECRET');
+  if (!ADMIN_USERNAME?.trim()) invalid.push('ADMIN_USERNAME');
+  if (!/^[a-f0-9]{32}:[a-f0-9]{128}$/.test(ADMIN_PASSWORD_HASH || '')) invalid.push('ADMIN_PASSWORD_HASH');
+  if (!Number.isInteger(port) || port < 1 || port > 65535) invalid.push('PORT');
+  if (!Number.isInteger(proxyHops) || proxyHops < 0) invalid.push('TRUST_PROXY_HOPS');
+  if (invalid.length) {
+    const error = new Error('Missing or malformed settings: ' + invalid.join(', '));
+    error.name = 'ConfigurationError';
+    throw error;
   }
 
   return {
